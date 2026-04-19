@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.vitest-cache/
+llm-lint-benchmark.html
+.claude/settings.local.json

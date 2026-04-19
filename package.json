@@ -1,0 +1,70 @@
+{
+  "name": "llm-lint",
+  "version": "0.0.1",
+  "description": "Static analysis for LLM API call sites — finds the token waste your prompts are leaving on the table.",
+  "type": "module",
+  "bin": {
+    "llm-lint": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "cli": "node --loader ts-node/esm src/cli.ts",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "llm",
+    "lint",
+    "linter",
+    "static-analysis",
+    "anthropic",
+    "claude",
+    "prompt-caching",
+    "cost-optimization",
+    "ai",
+    "token"
+  ],
+  "author": "Travis Wye",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/traviswye/llm-lint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/traviswye/llm-lint/issues"
+  },
+  "homepage": "https://github.com/traviswye/llm-lint#readme",
+  "dependencies": {
+    "@typescript-eslint/typescript-estree": "^7.18.0",
+    "@typescript-eslint/types": "^7.18.0",
+    "commander": "^12.1.0",
+    "fast-glob": "^3.3.2"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "@types/node": "^20.14.0",
+    "rimraf": "^5.0.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  }
+}
